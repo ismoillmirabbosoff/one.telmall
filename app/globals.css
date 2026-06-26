@@ -3,25 +3,103 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6faf8;
+  --bg-soft: #ffffff;
+  --text: #0c1410;
+  --text-soft: #57685f;
+  --border: #e5ece8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark {
+  --bg: #06080a;
+  --bg-soft: #0e1417;
+  --text: #eef5f1;
+  --text-soft: #9fb1a8;
+  --border: #1c2622;
+}
+
+* {
+  border-color: var(--border);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.4s ease, border-color 0.4s ease,
+    color 0.3s ease;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+  .text-soft {
+    color: var(--text-soft);
+  }
+  .bg-soft {
+    background-color: var(--bg-soft);
+  }
+  .border-app {
+    border-color: var(--border);
+  }
+  .glass {
+    background: color-mix(in srgb, var(--bg-soft) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+  .gradient-text {
+    background: linear-gradient(110deg, #16c172 0%, #41d689 35%, #f97316 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-gradient {
+    background: linear-gradient(120deg, #16c172, #089d5b 45%, #f97316);
+  }
+  .card-glow {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04),
+      0 12px 40px -12px rgba(22, 193, 114, 0.25);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+html.dark .mesh-blob {
+  opacity: 0.3;
+}
+
+::selection {
+  background: #16c172;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#16c172, #f97316);
+  border-radius: 9999px;
+  border: 2px solid var(--bg);
 }
